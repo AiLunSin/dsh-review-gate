@@ -25,7 +25,7 @@ if (!existsSync(path.join(distDir, 'package.json'))) fail(`missing built package
 const pkg = JSON.parse(readFileSync(path.join(distDir, 'package.json'), 'utf8'))
 if (pkg.name !== '@ailunsin/dsh-review-gate') fail(`unexpected package name: ${pkg.name}`)
 if (pkg.private === true) fail('built package must not be private')
-if (pkg.engines?.dsh !== '0.2.2-rc.3') fail(`unexpected engines.dsh: ${pkg.engines?.dsh}`)
+if (pkg.engines?.dsh !== '0.2.2-rc.5') fail(`unexpected engines.dsh: ${pkg.engines?.dsh}`)
 if (pkg.dsh?.bundle?.patch !== './cordis.patch.yml') fail('missing dsh.bundle.patch')
 if (pkg.dsh?.client !== undefined) {
   if (!pkg.exports?.['./client']) fail('dsh.client without ./client export')

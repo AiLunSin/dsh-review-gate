@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.3.6 — 2026-12-03
+
+- Compatibility: `engines.dsh` follows the runtime to `0.2.2-rc.5`. The pin stays
+  exact, so an unverified DSH release leaves the gate disabled instead of
+  loading it against an unverified event contract.
+- The rc.3 → rc.5 upgrade guides (`CONTENT_REFUSED` refusal code, web-search
+  provider default) touch no surface this plugin reads: it classifies no LLM
+  error codes and configures no search provider.
+- 151 tests.
+
 ## 0.3.5 — 2026-11-18
 
 - Fix: `prune` only considers files matching the snapshot name pattern

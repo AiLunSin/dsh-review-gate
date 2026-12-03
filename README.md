@@ -2,7 +2,7 @@
 
 [![ci](https://github.com/AiLunSin/dsh-review-gate/actions/workflows/ci.yml/badge.svg)](https://github.com/AiLunSin/dsh-review-gate/actions/workflows/ci.yml)
 [![npm](https://img.shields.io/npm/v/@ailunsin/dsh-review-gate?label=npm)](https://www.npmjs.com/package/@ailunsin/dsh-review-gate)
-[![dsh](https://img.shields.io/badge/dsh-0.2.2--rc.3-4f46e5.svg)](./package.json)
+[![dsh](https://img.shields.io/badge/dsh-0.2.2--rc.5-4f46e5.svg)](./package.json)
 [![node](https://img.shields.io/badge/node-%3E%3D22-339933.svg)](./package.json)
 [![tests](https://img.shields.io/badge/tests-151-2ea44f.svg)](README.md#开发)
 [![license](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
@@ -11,7 +11,7 @@
 >
 > *Deterministic pre-write scope gate and review sequencing for DeepSeek Harness.*
 
-**现状**：`0.3.5`，P0 + P1 + P2 已实现。151 个单元测试 + 真实 DSH `0.2.2-rc.3` headless 冒烟通过；P1 侧栏「审查顺序」页签已在 Desktop profile 注册。发布名为 `@ailunsin/dsh-review-gate`——npm 上无 scope 的 `dsh-review-gate` 已被无关项目占用，认准 scope。
+**现状**：`0.3.6`，P0 + P1 + P2 已实现。151 个单元测试 + 真实 DSH `0.2.2-rc.5` headless 冒烟通过；P1 侧栏「审查顺序」页签已在 Desktop profile 注册。发布名为 `@ailunsin/dsh-review-gate`——npm 上无 scope 的 `dsh-review-gate` 已被无关项目占用，认准 scope。
 
 **它不是又一个 diff 查看器。** DSH 已经能看 diff 了，缺的是三个答案：这次改动**越界**了吗？删掉的**是安全校验**吗？我**该先看哪个**文件？
 
@@ -41,12 +41,14 @@
 ## 安装
 
 ```text
-# npm（已发布 0.3.5，latest）
+# npm（latest 仍是 0.3.5；0.3.6 尚未发布）
 dsh plugin add @ailunsin/dsh-review-gate@0.3.5
 
-# 本地开发目录（等价于 Plugin Manager 里填绝对路径）
-dsh plugin add C:\Users\11403\Desktop\one_too
+# 0.3.6（适配 DSH 0.2.2-rc.5）：从本地目录装，或链接仓库
+dsh plugin add C:\Users\11403\Desktop\xiangmu\dsh-plugins\dsh-review-gate
 ```
+
+> `engines.dsh` 是**精确锁定**。当前 npm 上的 0.3.5 锁 rc.3，在 rc.5 运行时会被判为不兼容而**静默不加载**；要跑 0.3.6 必须用上面的本地目录方式。
 
 装完在新会话里检查 **Plugins** 中的 **Review gate** 行；改配置后按 DSH 提示重启或让 HMR 生效。GitHub tag/Release 见 [发布](#发布)。
 
@@ -209,7 +211,7 @@ dsh plugin add C:\Users\11403\Desktop\one_too
 
 ## 兼容性
 
-- DSH `0.2.2-rc.3`（`engines.dsh` 精确锁定；DSH 发版后同步验证升级）。
+- DSH `0.2.2-rc.5`（`engines.dsh` 精确锁定；DSH 发版后同步验证升级）。
 - Host 要求 profile 组成 `@deepseek-ai/dsh-session-projection`（shipped `dsh-base` 已包含）；没有该服务时插件不会激活，而不是静默降级。
 - Client 页签要求 `@deepseek-ai/dsh-client-ui-sidebar-right` 与内置 `changes-review` 类型；P1 已在当前 Desktop profile 完成 Client Inspect 注册验证。
 - `commands` / `fs` / `approval` 是可选服务：缺失时 `/review-scope`、fs 安全网或审批降级分别不可用，但配置默认范围与规则仍然工作。
@@ -231,7 +233,8 @@ node scripts/build-release.mjs --name @ailunsin/dsh-review-gate
 发布形态（D4）：GitHub + npm + 自建索引。
 
 - GitHub：`AiLunSin/dsh-review-gate`（已推送，tag/Release 见仓库）
-- npm：`@ailunsin/dsh-review-gate@0.3.5`（已发布，latest）
+- npm：`@ailunsin/dsh-review-gate@0.3.5`（latest）；仓库已到 `0.3.6`，**未发布**
+- 本机 profile：`link:` 本地目录，解析到 `0.3.6`
 - 索引：仓库根 `index.json`，格式按 DSH 官方 `plugin-market` 校验
 
 具体命令与当前状态见 `docs/release.md`。
