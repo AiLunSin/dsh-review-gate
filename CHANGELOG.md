@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.3.7 — 2026-12-15
+
+- Compatibility: `engines.dsh` follows the runtime to `0.3.0-rc.2`. The pin stays
+  exact, so an unverified DSH release leaves the gate disabled instead of
+  loading it against an unverified event contract.
+- Re-verified against the 0.2.2-rc.5 → 0.3.0-rc.2 upgrade guides. The guide
+  items that reach surfaces this plugin uses (tool registry roots, session state
+  through `ctx.sessionData`, projection stop semantics, system-prompt section
+  updates) touch no call this plugin makes: it reads only
+  `sessionProjections.register()` handles, `tools.guard()`, the tool/fs intent
+  events, and the `workspaceChanges` service.
+- 151 tests + both real headless e2e scripts (`e2e/run.mjs`, `e2e/approval.mjs`).
+
 ## 0.3.6 — 2026-12-03
 
 - Compatibility: `engines.dsh` follows the runtime to `0.2.2-rc.5`. The pin stays

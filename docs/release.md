@@ -137,7 +137,7 @@ node scripts\validate-market-index.mjs
 
 ## 6. 发布后（0.1.1+）升级约定
 
-- 每次 DSH 发版后先跑 `node e2e/run.mjs`，再同步 `engines.dsh`（当前精确锁定 `0.2.2-rc.3`）。
+- 每次 DSH 发版后先跑 `node e2e/run.mjs`，再同步 `engines.dsh`（当前精确锁定 `0.3.0-rc.2`）。
 - 契约字段变更必须发 minor 并更新 README/限制；只改规则/文档可发 patch。
 
 ## 7. 0.3.5（已发布）
